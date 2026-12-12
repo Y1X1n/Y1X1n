@@ -13,30 +13,26 @@
 
 <!-- Adjacent images share a row. Keep a single space between card links. -->
 <p align="center">
-<a href="https://github.com/Y1X1n/dsh-prompt-optimizer" title="dsh-prompt-optimizer"><picture>
-    <source media="(max-width: 675px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 975px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/cards/prompt-en.svg#still">
-    <source media="(prefers-reduced-motion: reduce)" width="49%" srcset="./assets/cards/prompt-en.svg#still">
-    <source media="(max-width: 675px), (min-width: 768px) and (max-width: 975px)" width="100%" srcset="./assets/cards/prompt-en.svg">
-    <img width="49%" src="./assets/cards/prompt-en.svg" alt="dsh-prompt-optimizer · Rewrite prompts in place, with one-click undo.">
-  </picture></a>
-<a href="https://github.com/Y1X1n/we-for-vscode" title="we-for-vscode"><picture>
-    <source media="(max-width: 675px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 975px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/cards/wallpaper-en.svg#still">
-    <source media="(prefers-reduced-motion: reduce)" width="49%" srcset="./assets/cards/wallpaper-en.svg#still">
-    <source media="(max-width: 675px), (min-width: 768px) and (max-width: 975px)" width="100%" srcset="./assets/cards/wallpaper-en.svg">
-    <img width="49%" src="./assets/cards/wallpaper-en.svg" alt="we-for-vscode · Bring live desktop wallpapers into VS Code.">
-  </picture></a>
-<a href="https://github.com/Y1X1n/OfferCoach" title="OfferCoach"><picture>
-    <source media="(max-width: 675px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 975px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/cards/offer-en.svg#still">
-    <source media="(prefers-reduced-motion: reduce)" width="49%" srcset="./assets/cards/offer-en.svg#still">
-    <source media="(max-width: 675px), (min-width: 768px) and (max-width: 975px)" width="100%" srcset="./assets/cards/offer-en.svg">
-    <img width="49%" src="./assets/cards/offer-en.svg" alt="OfferCoach · Practice an interview based on your résumé and role (demo data).">
-  </picture></a>
-<a href="https://github.com/Y1X1n/mediadesk" title="MediaDesk"><picture>
-    <source media="(max-width: 675px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 975px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/cards/media-en.svg#still">
-    <source media="(prefers-reduced-motion: reduce)" width="49%" srcset="./assets/cards/media-en.svg#still">
-    <source media="(max-width: 675px), (min-width: 768px) and (max-width: 975px)" width="100%" srcset="./assets/cards/media-en.svg">
-    <img width="49%" src="./assets/cards/media-en.svg" alt="MediaDesk · Go from a video idea to a script and a Jianying draft.">
-  </picture></a>
+<a href="https://github.com/Y1X1n/dsh-prompt-optimizer" title="dsh-prompt-optimizer"><picture><source
+    media="(max-width: 675px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 975px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/cards/prompt-en.svg#still"><source
+    media="(prefers-reduced-motion: reduce)" width="49%" srcset="./assets/cards/prompt-en.svg#still"><source
+    media="(max-width: 675px), (min-width: 768px) and (max-width: 975px)" width="100%" srcset="./assets/cards/prompt-en.svg"><img
+    width="49%" src="./assets/cards/prompt-en.svg" alt="dsh-prompt-optimizer · Rewrite prompts in place, with one-click undo."></picture></a>
+<a href="https://github.com/Y1X1n/we-for-vscode" title="we-for-vscode"><picture><source
+    media="(max-width: 675px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 975px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/cards/wallpaper-en.svg#still"><source
+    media="(prefers-reduced-motion: reduce)" width="49%" srcset="./assets/cards/wallpaper-en.svg#still"><source
+    media="(max-width: 675px), (min-width: 768px) and (max-width: 975px)" width="100%" srcset="./assets/cards/wallpaper-en.svg"><img
+    width="49%" src="./assets/cards/wallpaper-en.svg" alt="we-for-vscode · Bring live desktop wallpapers into VS Code."></picture></a>
+<a href="https://github.com/Y1X1n/OfferCoach" title="OfferCoach"><picture><source
+    media="(max-width: 675px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 975px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/cards/offer-en.svg#still"><source
+    media="(prefers-reduced-motion: reduce)" width="49%" srcset="./assets/cards/offer-en.svg#still"><source
+    media="(max-width: 675px), (min-width: 768px) and (max-width: 975px)" width="100%" srcset="./assets/cards/offer-en.svg"><img
+    width="49%" src="./assets/cards/offer-en.svg" alt="OfferCoach · Practice an interview based on your résumé and role (demo data)."></picture></a>
+<a href="https://github.com/Y1X1n/mediadesk" title="MediaDesk"><picture><source
+    media="(max-width: 675px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 975px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/cards/media-en.svg#still"><source
+    media="(prefers-reduced-motion: reduce)" width="49%" srcset="./assets/cards/media-en.svg#still"><source
+    media="(max-width: 675px), (min-width: 768px) and (max-width: 975px)" width="100%" srcset="./assets/cards/media-en.svg"><img
+    width="49%" src="./assets/cards/media-en.svg" alt="MediaDesk · Go from a video idea to a script and a Jianying draft."></picture></a>
 </p>
 
 <details>
