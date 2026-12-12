@@ -1,0 +1,97 @@
+import { execFileSync } from 'node:child_process'
+import { writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+
+// Actions uses the profile repository's GITHUB_TOKEN. No personal access token is needed.
+const query = `query {
+  user(login:"Y1X1n") {
+    contributionsCollection {
+      contributionCalendar { weeks { contributionDays { date contributionCount } } }
+    }
+  }
+  upstream:search(query:"is:pr is:merged is:public author:Y1X1n -user:Y1X1n",type:ISSUE) { issueCount }
+}`
+
+export function collect() {
+  const api = (...args) => JSON.parse(execFileSync('gh', ['api', ...args], {encoding:'utf8', maxBuffer: 16*1024*1024}))
+  const {data, errors} = api('graphql', '-f', 'query=' + query)
+  if (errors) throw new Error(JSON.stringify(errors))
+  const repos = api('users/Y1X1n/repos?type=owner&per_page=100','--paginate','--slurp').flat()
+  if (!repos.length || repos.some(r => r.private !== false)) throw new Error('Invalid public repository list')
+  return {
+    repos: repos.length,
+    stars: repos.filter(r => !r.fork).reduce((n,r) => n + r.stargazers_count, 0),
+    merged: data.upstream.issueCount,
+    days: data.user.contributionsCollection.contributionCalendar.weeks.flatMap(w => w.contributionDays).slice(-84)
+  }
+}
+
+const glyphs = [
+  'M5 20V5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1 0-4h12M9 3v8l3-2 3 2V3',
+  'm12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1Z',
+  'M6 8v8m0-8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm0 13a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM6 7q1 10 10 10m5 0a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z',
+  'M2 12h5l3-9 4 18 3-9h5'
+]
+
+export function render({repos, stars, merged, days}, compact = false) {
+  if (days.length !== 84 || days.some(({date, contributionCount}, i) =>
+    !/^\d{4}-\d\d-\d\d$/.test(date) || !Number.isInteger(contributionCount) || contributionCount < 0 ||
+    (i > 0 && Date.parse(date) - Date.parse(days[i-1].date) !== 86400000)
+  )) throw new Error('Expected 84 consecutive calendar days')
+  const counts = days.map(d => d.contributionCount)
+  const total = counts.reduce((sum, value) => sum + value, 0)
+  const metrics = [[repos, 'Public repos'], [stars, 'Stars · non-forks'], [merged, 'Upstream PRs'], [total, 'Contributions · 12w']]
+  if (metrics.some(([n]) => !Number.isSafeInteger(n) || n < 0)) throw new Error('Invalid GitHub counts')
+  const w = compact ? 480 : 960, h = compact ? 338 : 240
+  const pad = compact ? 22 : 32, bottom = h - 50
+  const peak = Math.max(1, ...counts)
+  const labelWidth = 16 + 10*String(peak).length
+  const bw = w - pad*2 - labelWidth
+  const title = metrics.map(([n,k]) => k + ' ' + n).join(' / ')
+  const groups = metrics.map(([n,k], i) => {
+    const x = pad + (compact ? (i%2)*224 : i*228)
+    const y = 22 + (compact && i > 1 ? 95 : 0)
+    return `<g transform="translate(${x} ${y})">
+      <path d="${glyphs[i]}" stroke="var(--blue)" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="18" font-size="${compact?17:16}">${k}</text>
+      <text y="67" font-weight="650" font-size="43" fill="var(--ink)" class="mono">${n}</text>
+    </g>`
+  })
+  const bars = counts.map((n,i) => {
+    const height = n ? Math.max(3, 74*n/peak) : 2
+    return `<rect x="${(pad + bw*i/84).toFixed(1)}" y="${(bottom-height).toFixed(2)}" width="${compact?3.6:7.6}" height="${height.toFixed(2)}" rx="1.4" fill="${n?'var(--blue)':'var(--line)'}"><title>${days[i].date} · ${n}</title></rect>`
+  })
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+  <title>${title}</title>
+  <desc>Public GitHub activity for Y1X1n from ${days[0].date} through ${days.at(-1).date}. Stars exclude forks. Upstream PRs count merges outside Y1X1n.</desc>
+  <style>
+    :root{--bg:#f6f5f0;--ink:#191d25;--blue:#204ed8;--sub:#515963;--line:#cdd1d4}
+    @media(prefers-color-scheme:dark){:root{--bg:#10151e;--ink:#f3f4ee;--blue:#a9c0ff;--sub:#bec9d9;--line:#354154}}
+    text{font-family:Inter,"Segoe UI",Arial,sans-serif}
+    .mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;letter-spacing:-.04em}
+    @media(prefers-reduced-motion:no-preference){.bars{transform-origin:0 ${bottom}px;animation:show .9s ease-out}}
+    @keyframes show{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+  </style>
+  <rect x=".5" y=".5" width="${w-1}" height="${h-1}" rx="16" fill="var(--bg)" stroke="var(--line)"/>
+  <g fill="var(--sub)">${groups.join('\n    ')}</g>
+  <path d="${compact?'M232 24v64m0 28v68M22 102h436':'M235 27v60m228-60v60m228-60v60'}" stroke="var(--line)"/>
+  <path d="M${pad} ${bottom-74}h${bw}M${pad} ${bottom-37}h${bw}" stroke="var(--line)" stroke-dasharray="2 5"/>
+  <g class="mono" text-anchor="end" fill="var(--sub)" font-size="15">
+    <text class="mono" x="${w-pad}" y="${bottom-69}">${peak}</text>
+    <text class="mono" x="${w-pad}" y="${bottom+3}">0</text>
+  </g>
+  <g class="bars">${bars.join('\n    ')}</g>
+  <g font-size="${compact?16:15}" fill="var(--sub)">
+    <text x="${pad}" y="${h-18}" class="mono">DAILY ACTIVITY</text>
+    <text x="${w-pad}" text-anchor="end" y="${h-18}" class="mono">${days[0].date} — ${days.at(-1).date}</text>
+  </g>
+</svg>\n`
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const snapshot = collect()
+  for (const compact of [false,true]) {
+    const url = new URL('../assets/metrics/' + (compact ? 'small' : 'wide') + '.svg', import.meta.url)
+    writeFileSync(url, render(snapshot,compact))
+  }
+}
