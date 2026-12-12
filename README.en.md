@@ -71,8 +71,8 @@
 <details>
 <summary title="Show GitHub activity and merged pull requests">
   <picture>
-    <source media="(max-width: 399px)" srcset="./assets/stack-small.svg">
-    <img src="./assets/stack.svg" alt="TypeScript, Vue, Electron, Python, Java, Go, PostgreSQL, Docker">
+    <source media="(max-width: 399px)" srcset="./assets/tools-small.svg">
+    <img src="./assets/tools.svg" alt="TypeScript, Vue, Electron, Python, Java, Go, PostgreSQL, Docker">
   </picture>
   <picture><img align="right" src="./assets/metrics/en.svg" alt="Expand GitHub activity and merged PRs"></picture>
 </summary>

@@ -71,8 +71,8 @@
 <details>
 <summary title="查看近 12 周的贡献和已合并的 PR">
   <picture>
-    <source media="(max-width: 399px)" srcset="./assets/stack-small.svg">
-    <img src="./assets/stack.svg" alt="TypeScript, Vue, Electron, Python, Java, Go, PostgreSQL, Docker">
+    <source media="(max-width: 399px)" srcset="./assets/tools-small.svg">
+    <img src="./assets/tools.svg" alt="TypeScript, Vue, Electron, Python, Java, Go, PostgreSQL, Docker">
   </picture>
   <picture><img align="right" src="./assets/metrics/zh.svg" alt="展开查看 GitHub 贡献和已合并的上游 PR"></picture>
 </summary>
