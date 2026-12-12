@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 338" width="480" height="338">
-  <title>Public repos 27 / Stars · non-forks 56 / Upstream PRs 23 / Contributions · 12w 684</title>
+  <title>Public repos 27 / Stars · non-forks 56 / Upstream PRs 23 / Contributions · 12w 680</title>
   <desc>Public GitHub activity for Y1X1n from 2026-09-20 through 2026-12-12. Stars exclude forks. Upstream PRs count merges outside Y1X1n.</desc>
   <style>
     :root{--bg:#f6f5f0;--ink:#191d25;--blue:#204ed8;--sub:#515963;--line:#cdd1d4}
@@ -28,7 +28,7 @@
     <g transform="translate(246 117)">
       <path d="M2 12h5l3-9 4 18 3-9h5" stroke="var(--blue)" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="32" y="18" font-size="17">Contributions · 12w</text>
-      <text y="67" font-weight="650" font-size="43" fill="var(--ink)" class="mono">684</text>
+      <text y="67" font-weight="650" font-size="43" fill="var(--ink)" class="mono">680</text>
     </g></g>
   <path d="M232 24v64m0 28v68M22 102h436" stroke="var(--line)"/>
   <path d="M22 214h390M22 251h390" stroke="var(--line)" stroke-dasharray="2 5"/>
@@ -92,10 +92,10 @@
     <rect x="268.1" y="286.00" width="3.6" height="2.00" rx="1.4" fill="var(--line)"><title>2026-11-12 · 0</title></rect>
     <rect x="272.7" y="283.61" width="3.6" height="4.39" rx="1.4" fill="var(--blue)"><title>2026-11-13 · 7</title></rect>
     <rect x="277.4" y="286.00" width="3.6" height="2.00" rx="1.4" fill="var(--line)"><title>2026-11-14 · 0</title></rect>
-    <rect x="282.0" y="281.10" width="3.6" height="6.90" rx="1.4" fill="var(--blue)"><title>2026-11-15 · 11</title></rect>
+    <rect x="282.0" y="281.73" width="3.6" height="6.27" rx="1.4" fill="var(--blue)"><title>2026-11-15 · 10</title></rect>
     <rect x="286.6" y="284.86" width="3.6" height="3.14" rx="1.4" fill="var(--blue)"><title>2026-11-16 · 5</title></rect>
     <rect x="291.3" y="279.85" width="3.6" height="8.15" rx="1.4" fill="var(--blue)"><title>2026-11-17 · 13</title></rect>
-    <rect x="295.9" y="281.10" width="3.6" height="6.90" rx="1.4" fill="var(--blue)"><title>2026-11-18 · 11</title></rect>
+    <rect x="295.9" y="281.73" width="3.6" height="6.27" rx="1.4" fill="var(--blue)"><title>2026-11-18 · 10</title></rect>
     <rect x="300.6" y="286.00" width="3.6" height="2.00" rx="1.4" fill="var(--line)"><title>2026-11-19 · 0</title></rect>
     <rect x="305.2" y="285.00" width="3.6" height="3.00" rx="1.4" fill="var(--blue)"><title>2026-11-20 · 1</title></rect>
     <rect x="309.9" y="284.86" width="3.6" height="3.14" rx="1.4" fill="var(--blue)"><title>2026-11-21 · 5</title></rect>
@@ -117,9 +117,9 @@
     <rect x="384.1" y="214.00" width="3.6" height="74.00" rx="1.4" fill="var(--blue)"><title>2026-12-07 · 118</title></rect>
     <rect x="388.8" y="285.00" width="3.6" height="3.00" rx="1.4" fill="var(--blue)"><title>2026-12-08 · 1</title></rect>
     <rect x="393.4" y="280.47" width="3.6" height="7.53" rx="1.4" fill="var(--blue)"><title>2026-12-09 · 12</title></rect>
-    <rect x="398.1" y="285.00" width="3.6" height="3.00" rx="1.4" fill="var(--blue)"><title>2026-12-10 · 4</title></rect>
+    <rect x="398.1" y="285.00" width="3.6" height="3.00" rx="1.4" fill="var(--blue)"><title>2026-12-10 · 3</title></rect>
     <rect x="402.7" y="282.98" width="3.6" height="5.02" rx="1.4" fill="var(--blue)"><title>2026-12-11 · 8</title></rect>
-    <rect x="407.4" y="284.24" width="3.6" height="3.76" rx="1.4" fill="var(--blue)"><title>2026-12-12 · 6</title></rect></g>
+    <rect x="407.4" y="284.86" width="3.6" height="3.14" rx="1.4" fill="var(--blue)"><title>2026-12-12 · 5</title></rect></g>
   <g font-size="16" fill="var(--sub)">
     <text x="22" y="320" class="mono">DAILY ACTIVITY</text>
     <text x="458" text-anchor="end" y="320" class="mono">2026-09-20 — 2026-12-12</text>
