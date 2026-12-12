@@ -1,4 +1,9 @@
-[![Y1X1n 的窗边夜景 · 访问 0803.xin](./assets/city.svg)](https://0803.xin/)
+<a href="https://0803.xin/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/city.svg#still">
+    <img src="./assets/city.svg" alt="Y1X1n 的窗边夜景 · 访问 0803.xin">
+  </picture>
+</a>
 
 ### 嗨，我是 Y1X1n。 <a href="https://0803.xin/"><img src="./assets/bio-zh.svg" alt="还在读书，喜欢给常用软件添点新功能。"></a>
 
@@ -6,65 +11,74 @@
 
 <a href="https://github.com/Y1X1n?tab=repositories"><img width="100%" height="20" src="./assets/projects-zh.svg" alt="最近在做"></a>
 
-<p>
-  <a href="./assets/work/prompt.png" title="提示词诊断与改写">
-    <picture>
-      <source media="(max-width: 480px)" srcset="./assets/work/prompt-mobile.svg">
-      <img align="left" src="./assets/work/prompt-thumb.svg" alt="提示词诊断与改写">
-    </picture>
-  </a>
-  <a href="https://github.com/Y1X1n/dsh-prompt-optimizer">
-    <picture>
-      <source media="(max-width: 480px)" srcset="./assets/spacer.svg">
-      <img align="right" src="./assets/arrow.svg" alt="">
-    </picture><strong>dsh-prompt-optimizer</strong></a><br>
-  原地改写提示词，支持一键撤回。<br clear="left">
+<!-- Adjacent images share a row. Keep a single space between card links. -->
+<p align="center">
+<a href="https://github.com/Y1X1n/dsh-prompt-optimizer" title="dsh-prompt-optimizer"><picture>
+    <source media="(max-width: 675px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 975px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/cards/prompt-zh.svg#still">
+    <source media="(prefers-reduced-motion: reduce)" width="49%" srcset="./assets/cards/prompt-zh.svg#still">
+    <source media="(max-width: 675px), (min-width: 768px) and (max-width: 975px)" width="100%" srcset="./assets/cards/prompt-zh.svg">
+    <img width="49%" src="./assets/cards/prompt-zh.svg" alt="dsh-prompt-optimizer · 原地改写提示词，支持一键撤回。">
+  </picture></a>
+<a href="https://github.com/Y1X1n/we-for-vscode" title="we-for-vscode"><picture>
+    <source media="(max-width: 675px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 975px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/cards/wallpaper-zh.svg#still">
+    <source media="(prefers-reduced-motion: reduce)" width="49%" srcset="./assets/cards/wallpaper-zh.svg#still">
+    <source media="(max-width: 675px), (min-width: 768px) and (max-width: 975px)" width="100%" srcset="./assets/cards/wallpaper-zh.svg">
+    <img width="49%" src="./assets/cards/wallpaper-zh.svg" alt="we-for-vscode · 把动态壁纸从桌面带进 VS Code。">
+  </picture></a>
+<a href="https://github.com/Y1X1n/OfferCoach" title="OfferCoach"><picture>
+    <source media="(max-width: 675px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 975px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/cards/offer-zh.svg#still">
+    <source media="(prefers-reduced-motion: reduce)" width="49%" srcset="./assets/cards/offer-zh.svg#still">
+    <source media="(max-width: 675px), (min-width: 768px) and (max-width: 975px)" width="100%" srcset="./assets/cards/offer-zh.svg">
+    <img width="49%" src="./assets/cards/offer-zh.svg" alt="OfferCoach · 根据简历和岗位要求模拟面试（演示数据）。">
+  </picture></a>
+<a href="https://github.com/Y1X1n/mediadesk" title="MediaDesk"><picture>
+    <source media="(max-width: 675px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 975px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/cards/media-zh.svg#still">
+    <source media="(prefers-reduced-motion: reduce)" width="49%" srcset="./assets/cards/media-zh.svg#still">
+    <source media="(max-width: 675px), (min-width: 768px) and (max-width: 975px)" width="100%" srcset="./assets/cards/media-zh.svg">
+    <img width="49%" src="./assets/cards/media-zh.svg" alt="MediaDesk · 选题、写口播稿，导出剪映草稿。">
+  </picture></a>
 </p>
 
-<p>
-  <a href="./assets/work/wallpaper.jpg" title="编辑器里的动态壁纸">
-    <picture>
-      <source media="(max-width: 480px)" srcset="./assets/work/wallpaper-mobile.svg">
-      <img align="left" src="./assets/work/wallpaper-thumb.svg" alt="编辑器里的动态壁纸">
-    </picture>
-  </a>
-  <a href="https://github.com/Y1X1n/we-for-vscode">
-    <picture>
-      <source media="(max-width: 480px)" srcset="./assets/spacer.svg">
-      <img align="right" src="./assets/arrow.svg" alt="">
-    </picture><strong>we-for-vscode</strong></a><br>
-  把动态壁纸从桌面带进 VS Code。<br clear="left">
-</p>
+<details>
+<summary>
+  <picture>
+    <source media="(max-width: 480px) and (prefers-reduced-motion: reduce)" width="78" srcset="./assets/window-cat.svg#still">
+    <source media="(prefers-reduced-motion: reduce)" width="156" srcset="./assets/window-cat.svg#still">
+    <source media="(max-width: 480px)" width="78" srcset="./assets/window-cat.svg">
+    <img align="right" src="./assets/window-cat.svg" alt="">
+  </picture><strong>窗边相册</strong> · 4 张原图</summary>
 
-<p>
-  <a href="./assets/work/offer.png" title="模拟面试报告（演示数据）">
-    <picture>
-      <source media="(max-width: 480px)" srcset="./assets/work/offer-mobile.svg">
-      <img align="left" src="./assets/work/offer-thumb.svg" alt="模拟面试报告（演示数据）">
-    </picture>
-  </a>
-  <a href="https://github.com/Y1X1n/OfferCoach">
-    <picture>
-      <source media="(max-width: 480px)" srcset="./assets/spacer.svg">
-      <img align="right" src="./assets/arrow.svg" alt="">
-    </picture><strong>OfferCoach</strong></a><br>
-  根据简历和岗位要求模拟面试。<br clear="left">
-</p>
+<br clear="right">
 
-<p>
-  <a href="./assets/work/media.png" title="短视频选题工作区">
-    <picture>
-      <source media="(max-width: 480px)" srcset="./assets/work/media-mobile.svg">
-      <img align="left" src="./assets/work/media-thumb.svg" alt="短视频选题工作区">
-    </picture>
-  </a>
-  <a href="https://github.com/Y1X1n/mediadesk">
-    <picture>
-      <source media="(max-width: 480px)" srcset="./assets/spacer.svg">
-      <img align="right" src="./assets/arrow.svg" alt="">
-    </picture><strong>MediaDesk</strong></a><br>
-  选题、写口播稿，导出剪映草稿。<br clear="left">
-</p>
+<details name="screenshots" open>
+<summary><strong>dsh-prompt-optimizer</strong> · 提示词改写</summary>
+
+<a href="./assets/work/prompt.png"><img width="100%" alt="dsh-prompt-optimizer · 提示词改写" src="./assets/work/prompt.png"></a>
+
+</details>
+
+<details name="screenshots">
+<summary><strong>we-for-vscode</strong> · 动态壁纸</summary>
+
+<a href="./assets/work/wallpaper.jpg"><img width="100%" alt="we-for-vscode · 动态壁纸" src="./assets/work/wallpaper.jpg"></a>
+
+</details>
+
+<details name="screenshots">
+<summary><strong>OfferCoach</strong> · 面试报告（演示数据）</summary>
+
+<a href="./assets/work/offer.png"><img width="100%" alt="OfferCoach · 面试报告（演示数据）" src="./assets/work/offer.png"></a>
+
+</details>
+
+<details name="screenshots">
+<summary><strong>MediaDesk</strong> · 选题工作区</summary>
+
+<a href="./assets/work/media.png"><img width="100%" alt="MediaDesk · 选题工作区" src="./assets/work/media.png"></a>
+
+</details>
+
+</details>
 
 <picture><img width="100%" height="12" src="./assets/line.svg" alt=""></picture>
 

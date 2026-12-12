@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="912" height="264" viewBox="0 0 456 132">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="912" height="264" viewBox="0 0 456 132">
   <title>Y1X1n · 0803.xin</title>
   <desc>A cat on the windowsill, a glowing monitor and a crescent moon above the city.</desc>
   <style>
@@ -13,6 +13,7 @@
     }
     @keyframes twinkle { 0%,75%,100% {opacity:.09} 38% {opacity:1} }
     @keyframes blink { 50% {opacity:0} }
+    :target * {animation:none!important}
   </style>
   <defs>
     <clipPath id="frame"><rect width="456" height="132" rx="4"/></clipPath>
