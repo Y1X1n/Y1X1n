@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="24" viewBox="0 0 48 24">
-   <style>svg{color:#204ed8}@media(prefers-color-scheme:dark){svg{color:#a9c0ff}}</style>
-   <text x="1" y="20" font-family="Consolas,monospace" font-size="22" font-weight="600" fill="currentColor">03</text>
-   <path d="m33 22 9-20" stroke="currentColor" stroke-width="2"/>
-</svg>

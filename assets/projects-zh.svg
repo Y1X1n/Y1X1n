@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="20">
+    <style>
+      :root {color:#75409b;--line:#d1d9e0}
+      @media(prefers-color-scheme:dark){:root{color:#d6b4ff;--line:#30363d}}
+    </style>
+    <path fill="currentColor" fill-rule="evenodd" d="M0 4h12v12H0zM1 5h10v10H1zM3 7h6v6H3z"/>
+    <text x="23" y="15" font-family="-apple-system,Segoe UI,sans-serif" font-weight="600" font-size="14" fill="currentColor">最近在做</text>
+    <line x1="96" y1="10.5" x2="100%" y2="10.5" stroke="var(--line)"/>
+  </svg>

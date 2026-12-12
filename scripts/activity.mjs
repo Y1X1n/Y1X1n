@@ -52,27 +52,32 @@ export function render({repos, stars, merged, days}, compact = false) {
     const x = pad + (compact ? (i%2)*224 : i*228)
     const y = 22 + (compact && i > 1 ? 95 : 0)
     return `<g transform="translate(${x} ${y})">
-      <path d="${glyphs[i]}" stroke="var(--blue)" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${glyphs[i]}" stroke="var(--accent)" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="32" y="18" font-size="${compact?17:16}">${k}</text>
       <text y="67" font-weight="650" font-size="43" fill="var(--ink)" class="mono">${n}</text>
     </g>`
   })
   const bars = counts.map((n,i) => {
     const height = n ? Math.max(3, 74*n/peak) : 2
-    return `<rect x="${(pad + bw*i/84).toFixed(1)}" y="${(bottom-height).toFixed(2)}" width="${compact?3.6:7.6}" height="${height.toFixed(2)}" rx="1.4" fill="${n?'var(--blue)':'var(--line)'}"><title>${days[i].date} · ${n}</title></rect>`
+    return `<rect x="${(pad + bw*i/84).toFixed(1)}" y="${(bottom-height).toFixed(2)}" width="${compact?3.6:7.6}" height="${height.toFixed(2)}" fill="${n?'url(#dusk)':'var(--line)'}"><title>${days[i].date} · ${n}</title></rect>`
   })
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
   <title>${title}</title>
   <desc>Public GitHub activity for Y1X1n from ${days[0].date} through ${days.at(-1).date}. Stars exclude forks. Upstream PRs count merges outside Y1X1n.</desc>
   <style>
-    :root{--bg:#f6f5f0;--ink:#191d25;--blue:#204ed8;--sub:#515963;--line:#cdd1d4}
-    @media(prefers-color-scheme:dark){:root{--bg:#10151e;--ink:#f3f4ee;--blue:#a9c0ff;--sub:#bec9d9;--line:#354154}}
+    :root{--bg:#faf8ff;--ink:#231932;--accent:#75409b;--sky:#6651b2;--sun:#dc647f;--sub:#5a516a;--line:#dcd6ec}
+    @media(prefers-color-scheme:dark){:root{--bg:#161425;--ink:#fff1d8;--accent:#d6b4ff;--sky:#a794ff;--sun:#ff998d;--sub:#cbc3e1;--line:#3b344f}}
     text{font-family:Inter,"Segoe UI",Arial,sans-serif}
     .mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;letter-spacing:-.04em}
     @media(prefers-reduced-motion:no-preference){.bars{transform-origin:0 ${bottom}px;animation:show .9s ease-out}}
     @keyframes show{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
   </style>
-  <rect x=".5" y=".5" width="${w-1}" height="${h-1}" rx="16" fill="var(--bg)" stroke="var(--line)"/>
+  <defs>
+    <linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="0" y1="${bottom}" x2="0" y2="${bottom-74}">
+      <stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sun)"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="${w-1}" height="${h-1}" rx="9" fill="var(--bg)" stroke="var(--line)"/>
   <g fill="var(--sub)">${groups.join('\n    ')}</g>
   <path d="${compact?'M232 24v64m0 28v68M22 102h436':'M235 27v60m228-60v60m228-60v60'}" stroke="var(--line)"/>
   <path d="M${pad} ${bottom-74}h${bw}M${pad} ${bottom-37}h${bw}" stroke="var(--line)" stroke-dasharray="2 5"/>
@@ -88,10 +93,29 @@ export function render({repos, stars, merged, days}, compact = false) {
 </svg>\n`
 }
 
+// The collapsed footer and the full chart share the same public snapshot.
+export function summary({repos, stars, merged}, lang) {
+  const en = lang === 'en'
+  const label = en ? `${repos} repos · ${stars} stars · ${merged} upstream PRs`
+                   : `${repos} 仓库 · ${stars} Stars · ${merged} 上游 PR`
+  const digits = [repos, stars, merged].join('').length
+  const width = (en ? 192 : 158) + 8 * digits
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="24" viewBox="0 0 ${width} 24">
+  <title>${label}</title>
+  <style>:root{color:#59636e}@media(prefers-color-scheme:dark){:root{color:#a2aebb}}</style>
+  <text x="100%" y="17" text-anchor="end" fill="currentColor" font-family="-apple-system,Segoe UI,Arial,sans-serif" font-size="13">${label}</text>
+</svg>\n`
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const snapshot = collect()
-  for (const compact of [false,true]) {
-    const url = new URL('../assets/metrics/' + (compact ? 'small' : 'wide') + '.svg', import.meta.url)
-    writeFileSync(url, render(snapshot,compact))
+  const files = {
+    wide: render(snapshot),
+    small: render(snapshot, true),
+    zh: summary(snapshot, 'zh'),
+    en: summary(snapshot, 'en'),
+  }
+  for (const [name, contents] of Object.entries(files)) {
+    writeFileSync(new URL(`../assets/metrics/${name}.svg`, import.meta.url), contents)
   }
 }
